@@ -17,7 +17,7 @@ use craft\services\Gql;
 use craft\gql\GqlEntityRegistry;
 use craft\helpers\{Cp, ElementHelper, Html, UrlHelper};
 use craft\utilities\ClearCaches;
-use craft\web\Application;
+use yii\base\Application;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use crelte\crelte\models\Settings;
@@ -194,7 +194,8 @@ class Crelte extends Plugin
 			$this->webhookRequested = true;
 		});
 
-		// Check after each request if webhook should be triggered
+		// Check after each request if webhook should be triggered, also after
+		// console commands (update-statuses, queue jobs, migrations)
 		Event::on(
 			Application::class,
 			Application::EVENT_AFTER_REQUEST,
